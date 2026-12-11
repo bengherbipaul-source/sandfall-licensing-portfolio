@@ -46,6 +46,11 @@
             font-size: 14px;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpolygon points='11,1 21,11 11,21 1,11' fill='none' stroke='%23C9A66B' stroke-width='1.5'/%3E%3Ccircle cx='11' cy='11' r='1.8' fill='%23C9A66B'/%3E%3C/svg%3E") 11 11, auto;
+        }
+
+        a, button, input[type="range"], .featured-media, .catalog-media, .item-title {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpolygon points='11,2 20,11 11,20 2,11' fill='%23C9A66B' fill-opacity='0.28' stroke='%23C9A66B' stroke-width='1.6'/%3E%3Ccircle cx='11' cy='11' r='2.5' fill='%23C9A66B'/%3E%3C/svg%3E") 11 11, pointer;
         }
 
         /* Top Context Strip */
@@ -172,6 +177,12 @@
 
         .view-panel.active {
             display: block;
+            animation: panelFade 0.22s ease-out;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .container {
@@ -321,6 +332,30 @@
         .hero-img-frame {
             border: 1px solid var(--line-dark);
             background-color: #090A0D;
+            position: relative;
+        }
+
+        .hero-img-frame::before, .hero-img-frame::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--brass-light);
+            border-style: solid;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-img-frame::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .hero-img-frame::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
         }
 
         .hero-img-frame img {
@@ -1740,7 +1775,7 @@
                 body.innerHTML = "This interactive portfolio demonstrates licensing analysis, storefront UX, and partner governance methodology. No real orders or payments are processed.";
             } else {
                 title.innerText = "Privacy Policy (RGPD)";
-                body.innerHTML = "Zero personal data is collected, zero cookies are stored, and zero external form submissions occur. Cart and scorer states stay strictly inside local browser memory.";
+                body.innerHTML = "This non-commercial portfolio collects zero personal data, sets zero cookies, runs zero analytics trackers, and submits zero forms to external servers. Cart and Brand Fit scorer states remain strictly in local browser memory.<br><br>Static hosting is provided by GitHub Pages (GitHub, Inc.), which may process standard technical access logs for security and delivery. The site is set to <code>noindex, nofollow</code> to stay unlisted from search engines.";
             }
             document.getElementById("legal-modal").classList.add("open");
         }
