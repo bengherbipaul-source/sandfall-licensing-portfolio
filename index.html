@@ -594,20 +594,6 @@
       transform: translateY(-4px);
       border-color: var(--brass-light);
     }
-    .plan-card.read::after {
-      content: "Read";
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 3;
-      background: var(--approve);
-      color: var(--ivory);
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
     .plan-card-img {
       height: 175px;
       width: 100%;
@@ -652,9 +638,9 @@
     }
     .plan-meta {
       font-size: 11.5px;
-      color: rgba(244, 239, 230, 0.55);
+      color: var(--brass-light);
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       border-top: 1px solid var(--line-dark);
       padding-top: 10px;
@@ -1225,67 +1211,66 @@
             <div class="kicker">Interactive Portfolio</div>
             <h2>The plan, in five parts</h2>
           </div>
-          <div class="read-log"><span id="read-count">0</span> of 5 read</div>
         </div>
 
         <ol class="plan-cards">
           <li class="plan-card" data-ch="audit" onclick="switchView('audit')">
-            <img class="plan-card-img" src="assets/real_monolith_set.jpg" alt="The Monolith Set">
+            <img class="plan-card-img" src="assets/real_monolith_set.jpg" alt="The Monolith Set" loading="lazy">
             <div class="plan-card-body">
               <div>
                 <div class="plan-num">01 <em>Start here</em></div>
                 <div class="plan-title">The IP today</div>
                 <p class="plan-desc">Boutique.sandfall.co, 7+ official partners, Story Kitchen film option, GOTY 2025, and core 2027 challenges.</p>
               </div>
-              <div class="plan-meta"><span>2 min</span><i>Open &#8594;</i></div>
+              <div class="plan-meta"><i>Open &#8594;</i></div>
             </div>
           </li>
 
           <li class="plan-card" data-ch="storefront" onclick="switchView('storefront')">
-            <img class="plan-card-img" src="assets/real_vinyl_ost.jpg" alt="Original Soundtrack Vinyl">
+            <img class="plan-card-img" src="assets/real_vinyl_ost.jpg" alt="Original Soundtrack Vinyl" loading="lazy">
             <div class="plan-card-body">
               <div>
                 <div class="plan-num">02</div>
                 <div class="plan-title">Restock pilot &amp; hub</div>
                 <p class="plan-desc">Laced US Deluxe 6LP pilot (3 decisions) + interactive catalog of 6 official lines, Licensing View, and cart.</p>
               </div>
-              <div class="plan-meta"><span>2 min</span><i>Explore &#8594;</i></div>
+              <div class="plan-meta"><i>Explore &#8594;</i></div>
             </div>
           </li>
 
           <li class="plan-card" data-ch="governance" onclick="switchView('governance')">
-            <img class="plan-card-img" src="assets/real_esquie_plush.jpg" alt="Esquie Official Plush">
+            <img class="plan-card-img" src="assets/real_esquie_plush.jpg" alt="Esquie Official Plush" loading="lazy">
             <div class="plan-card-body">
               <div>
                 <div class="plan-num">03</div>
                 <div class="plan-title">Partners &amp; fakes</div>
                 <p class="plan-desc">Interactive 100-point Brand Fit scoring tool and balanced anti-counterfeit policy with Legal.</p>
               </div>
-              <div class="plan-meta"><span>2 min</span><i>Open &#8594;</i></div>
+              <div class="plan-meta"><i>Open &#8594;</i></div>
             </div>
           </li>
 
           <li class="plan-card" data-ch="operations" onclick="switchView('operations')">
-            <img class="plan-card-img" src="assets/real_french_heritage.jpg" alt="Orcival and Le Beret Francais">
+            <img class="plan-card-img" src="assets/real_french_heritage.jpg" alt="Orcival and Le Beret Francais" loading="lazy">
             <div class="plan-card-body">
               <div>
                 <div class="plan-num">04</div>
                 <div class="plan-title">First 90 days</div>
                 <p class="plan-desc">Partner tracker, 5-stage approval workflow, Jan–Mar 2027 plan, and Road to Stade de France 2028.</p>
               </div>
-              <div class="plan-meta"><span>1 min</span><i>Open &#8594;</i></div>
+              <div class="plan-meta"><i>Open &#8594;</i></div>
             </div>
           </li>
 
           <li class="plan-card" data-ch="profile" onclick="switchView('profile')">
-            <img class="plan-card-img" src="assets/photo_paul_bengherbi.jpg" alt="Paul Bengherbi" style="object-position: center 20%;">
+            <img class="plan-card-img" src="assets/photo_paul_bengherbi.jpg" alt="Paul Bengherbi" style="object-position: center 20%;" loading="lazy">
             <div class="plan-card-body">
               <div>
                 <div class="plan-num">05</div>
                 <div class="plan-title">About me</div>
                 <p class="plan-desc">YOMU, Soho House, ManyVerse RPG case study, English résumé, 6-slide deck, and direct contact.</p>
               </div>
-              <div class="plan-meta"><span>1 min</span><i>Open &#8594;</i></div>
+              <div class="plan-meta"><i>Open &#8594;</i></div>
             </div>
           </li>
         </ol>
@@ -1767,9 +1752,6 @@
     /* ===================================================================== */
     /* 5-PART CHAPTER NAVIGATION & READ PROGRESS COUNTER                     */
     /* ===================================================================== */
-    const readChapters = new Set();
-    const TRACKED_VIEWS = ['audit', 'storefront', 'governance', 'operations', 'profile'];
-
     function switchView(viewName) {
       document.querySelectorAll('.view-panel').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.pill[data-view]').forEach(t => t.classList.remove('active'));
@@ -1777,14 +1759,6 @@
       const tab = document.querySelector(`.pill[data-view="${viewName}"]`);
       if (target) target.classList.add('active');
       if (tab) tab.classList.add('active');
-
-      if (TRACKED_VIEWS.includes(viewName)) {
-        readChapters.add(viewName);
-        const countEl = document.getElementById('read-count');
-        if (countEl) countEl.textContent = readChapters.size;
-        const card = document.querySelector(`.plan-card[data-ch="${viewName}"]`);
-        if (card) card.classList.add('read');
-      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
