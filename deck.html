@@ -1,0 +1,916 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clair Obscur: Expedition 33 | Licensing Strategy Deck | Paul BENGHERBI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --obsidian: #0E0F12;
+            --obsidian-soft: #17191E;
+            --ivory: #F3EFE6;
+            --ivory-warm: #E9E2D3;
+            --ink: #16171B;
+            --ink-muted: #52504B;
+            --brass: #A68246;
+            --brass-light: #C9A66B;
+            --crimson: #7A232C;
+            --forest: #245C46;
+            --line-dark: #2B2D33;
+            --line-light: #D5CCB8;
+
+            --font-display: 'Cinzel', Georgia, serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        @page {
+            size: 297mm 167mm;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        body {
+            background-color: #1B1C20;
+            font-family: var(--font-body);
+            color: var(--ink);
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .print-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--obsidian);
+            border-bottom: 1px solid var(--line-dark);
+            padding: 12px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--ivory);
+            font-size: 12.5px;
+        }
+
+        .print-btn {
+            background: var(--ivory);
+            color: var(--obsidian);
+            border: 1px solid var(--ivory);
+            padding: 8px 18px;
+            font-weight: 700;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+        }
+
+        .deck-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            padding: 28px 0 48px;
+        }
+
+        /* 16:9 Slide Container: Alternating Obscur & Clair */
+        .slide {
+            width: 297mm;
+            height: 167mm;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            break-after: page;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 13mm 15mm 10mm 15mm;
+        }
+
+        .slide.obscur {
+            background-color: var(--obsidian);
+            color: var(--ivory);
+            border: 1px solid var(--line-dark);
+        }
+
+        .slide.clair {
+            background-color: var(--ivory);
+            color: var(--ink);
+            border: 1px solid var(--line-light);
+        }
+
+        @media print {
+            body { background: var(--obsidian); }
+            .print-bar { display: none !important; }
+            .deck-wrapper { padding: 0; gap: 0; }
+            .slide { border: none; margin: 0; }
+        }
+
+        .kicker {
+            font-size: 8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            color: var(--brass);
+            margin-bottom: 4px;
+        }
+
+        .slide.obscur .kicker {
+            color: var(--brass-light);
+        }
+
+        .slide-title {
+            font-family: var(--font-display);
+            font-size: 20pt;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            line-height: 1.12;
+        }
+
+        .slide-sub {
+            font-family: var(--font-serif);
+            font-size: 11.5pt;
+            margin-top: 3px;
+            color: var(--ink-muted);
+        }
+
+        .slide.obscur .slide-sub {
+            color: #C7C0B3;
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--line-light);
+            padding-bottom: 8px;
+            margin-bottom: 11px;
+        }
+
+        .slide.obscur .slide-header {
+            border-bottom-color: var(--line-dark);
+        }
+
+        .slide-num {
+            font-family: var(--font-display);
+            font-size: 11pt;
+            color: var(--brass);
+            letter-spacing: 1.5px;
+        }
+
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--line-light);
+            padding-top: 6px;
+            font-size: 7.5pt;
+            color: var(--ink-muted);
+        }
+
+        .slide.obscur .slide-footer {
+            border-top-color: var(--line-dark);
+            color: #9A958B;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Cover Layout (Slide 1: Asymmetric Obscur + Real Photo) */
+        .cover-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+            height: 100%;
+            align-items: stretch;
+        }
+
+        .cover-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-right: 12px;
+        }
+
+        .cover-h1 {
+            font-family: var(--font-display);
+            font-size: 32pt;
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: 1.5px;
+            color: var(--ivory);
+            margin: 8px 0 12px;
+        }
+
+        .cover-lead {
+            font-family: var(--font-serif);
+            font-size: 14pt;
+            color: #D2CBBF;
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+
+        .cover-thesis {
+            border-top: 1px solid var(--brass);
+            padding-top: 10px;
+            font-size: 8.8pt;
+            color: #CFC8BA;
+            line-height: 1.5;
+        }
+
+        .cover-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            border-top: 1px solid var(--line-dark);
+            padding-top: 10px;
+        }
+
+        .c-stat .v {
+            font-family: var(--font-display);
+            font-size: 14pt;
+            color: var(--brass-light);
+        }
+
+        .c-stat .l {
+            font-size: 7pt;
+            color: #9A958B;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .cover-photo {
+            border: 1px solid var(--line-dark);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cover-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Editorial Boxes (No left accent strip, no rounded corners) */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 16px;
+        }
+
+        .box-clair {
+            background-color: var(--ivory-warm);
+            border: 1px solid var(--line-light);
+            padding: 13px 15px;
+        }
+
+        .box-obscur {
+            background-color: var(--obsidian-soft);
+            border: 1px solid var(--line-dark);
+            padding: 13px 15px;
+        }
+
+        .box-title {
+            font-family: var(--font-serif);
+            font-size: 13.5pt;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .tag {
+            font-family: var(--font-body);
+            font-size: 7pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            padding: 2px 7px;
+            border: 1px solid var(--brass);
+            color: var(--brass);
+        }
+
+        .tag-green { border-color: var(--forest); color: var(--forest); }
+        .tag-red { border-color: var(--crimson); color: var(--crimson); }
+        .slide.obscur .tag-green { border-color: #6DC7A4; color: #6DC7A4; }
+
+        p, li {
+            font-size: 8.5pt;
+            line-height: 1.45;
+        }
+
+        ul {
+            padding-left: 14px;
+            margin-top: 4px;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        /* Slide 3: Real Storefront Capture Frame (No macOS 3 dots) */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        .store-frame {
+            border: 1px solid var(--ink);
+            background-color: var(--ivory);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .store-frame-head {
+            background-color: var(--obsidian);
+            color: var(--ivory);
+            padding: 7px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.5pt;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .store-frame-body {
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            flex: 1;
+        }
+
+        .mini-prod {
+            border: 1px solid var(--line-light);
+            background-color: var(--ivory-warm);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mini-prod img {
+            width: 100%;
+            height: 54mm;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--line-light);
+        }
+
+        .mini-prod-txt {
+            padding: 7px 8px;
+            font-size: 7.5pt;
+        }
+
+        .mini-prod-txt strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 9.5pt;
+            color: var(--ink);
+            line-height: 1.15;
+            margin-bottom: 2px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8.2pt;
+        }
+
+        th {
+            text-align: left;
+            padding: 8px 10px;
+            font-size: 7.2pt;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 1.5px solid var(--ink);
+            color: var(--ink);
+        }
+
+        .slide.obscur th {
+            border-bottom-color: var(--brass-light);
+            color: var(--brass-light);
+        }
+
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--line-light);
+            vertical-align: middle;
+        }
+
+        .slide.obscur td {
+            border-bottom-color: var(--line-dark);
+            color: #CFC8BA;
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .kpi-cell {
+            border-top: 2px solid var(--brass-light);
+            padding-top: 7px;
+        }
+
+        .kpi-cell .k-num {
+            font-family: var(--font-display);
+            font-size: 18pt;
+            color: var(--ivory);
+            line-height: 1.1;
+        }
+
+        .kpi-cell .k-lbl {
+            font-size: 7.2pt;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--brass-light);
+            margin-top: 2px;
+        }
+
+        .kpi-cell .k-sub {
+            font-size: 7.2pt;
+            color: #9A958B;
+        }
+
+        .wf-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .wf-cell {
+            border-top: 1px solid var(--line-dark);
+            padding-top: 6px;
+        }
+
+        .wf-cell .n {
+            font-family: var(--font-display);
+            font-size: 10pt;
+            color: var(--brass-light);
+        }
+
+        .wf-cell .t {
+            font-size: 8pt;
+            font-weight: 700;
+            color: var(--ivory);
+            margin: 2px 0;
+        }
+
+        .wf-cell .d {
+            font-size: 7.2pt;
+            color: #9A958B;
+        }
+
+        /* Slide 6 Roadmap: 2-row asymmetric layout */
+        .roadmap-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .rm-col {
+            border-top: 2px solid var(--ink);
+            padding-top: 8px;
+        }
+
+        .rm-col h4 {
+            font-family: var(--font-display);
+            font-size: 11.5pt;
+            color: var(--ink);
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-bar">
+        <div><strong>Sandfall Interactive | Licensing Strategy Portfolio (6 Slides, 16:9)</strong> | Paul BENGHERBI</div>
+        <button class="print-btn" onclick="window.print()">Export as PDF / Print</button>
+    </div>
+
+    <div class="deck-wrapper">
+
+        <!-- SLIDE 1: OBSCUR COVER -->
+        <section class="slide obscur">
+            <div class="slide-header">
+                <span class="kicker" style="margin: 0;">Licensing Manager Application | Montpellier | January 2027</span>
+                <span class="slide-num">01 / 06</span>
+            </div>
+            <div class="content">
+                <div class="cover-grid">
+                    <div class="cover-left">
+                        <div>
+                            <div class="kicker">Phase 2 Licensing &amp; E-Commerce Pitch</div>
+                            <h1 class="cover-h1">CLAIR OBSCUR:<br>EXPEDITION 33</h1>
+                            <p class="cover-lead">
+                                Scaling global IP licensing and curated e-commerce while preserving Sandfall Interactive's Belle Epoque art direction.
+                            </p>
+                            <div class="cover-thesis">
+                                <strong style="color: var(--ivory);">Strategic Focus for 2027:</strong> Following the Game of the Year award and a strong Phase 1 rollout (Pix'n Love, Laced Records, Fangamer, Displate, Orcival, Le Beret Francais), the priority now is curating high-craft Phase 2 partners, unifying the online storefront experience, and protecting the studio's creative team from operational bottlenecks.
+                            </div>
+                        </div>
+                        <div class="cover-stats">
+                            <div class="c-stat"><div class="v">50+</div><div class="l">Museums &amp; Cultural Partners (YOMU)</div></div>
+                            <div class="c-stat"><div class="v">9 yrs</div><div class="l">Ops &amp; P&amp;L (Soho House Paris)</div></div>
+                            <div class="c-stat"><div class="v">C1/C2</div><div class="l">Fluent English &amp; Native French</div></div>
+                            <div class="c-stat"><div class="v">Jan 27</div><div class="l">Immediate Availability</div></div>
+                        </div>
+                    </div>
+                    <div class="cover-photo">
+                        <img src="assets/hero_atelier33.jpg" alt="Belle Epoque atelier visual">
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Paul BENGHERBI | bengherbi.paul@gmail.com | +33 7 67 05 42 51 | linkedin.com/in/paul-bengherbi</span>
+                <span>Conceptual Strategy Portfolio for Sandfall Interactive Recruitment Review</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: CLAIR PHASE 1 & PHASE 2 -->
+        <section class="slide clair">
+            <div class="slide-header">
+                <div>
+                    <div class="kicker">01 / IP Audit &amp; Growth Strategy</div>
+                    <h2 class="slide-title">Building on Phase 1: Three High-Craft Verticals for 2027</h2>
+                </div>
+                <span class="slide-num">02 / 06</span>
+            </div>
+            <div class="content">
+                <div class="grid-2">
+                    <div class="box-clair" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="box-title">
+                                <span>Phase 1 Foundation (2025-2026)</span>
+                                <span class="tag tag-green">Live</span>
+                            </div>
+                            <p>Sandfall established global demand and a distinct French cultural positioning:</p>
+                            <ul>
+                                <li><strong>Publishing:</strong> Editions Pix'n Love (<em>The Art of Clair Obscur</em> + Alicia Collector's Edition).</li>
+                                <li><strong>Music &amp; Box:</strong> Laced Records (Lorien Testard OST Vinyls + Monolith Music Box Set).</li>
+                                <li><strong>Core Merch:</strong> Fangamer, IGN Store (apparel, Esquie plush), Displate metal posters.</li>
+                                <li><strong>French Heritage:</strong> Orcival mariniere and Le Beret Francais "33", setting the brand apart from standard gaming merch.</li>
+                            </ul>
+                        </div>
+                        <div style="border-top: 1px solid var(--line-light); padding-top: 8px; margin-top: 8px; font-size: 8.2pt;">
+                            <strong>Next Step:</strong> Expand into deeper, evergreen collector categories that sustain fan engagement between game releases.
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <div class="box-clair">
+                            <div class="box-title"><span>01. Tabletop &amp; Narrative RPG</span><span class="tag">High Engagement</span></div>
+                            <p>A prestige tabletop RPG book exploring earlier Expeditions and a cooperative narrative board game. High collector AOV and multi-year community retention.</p>
+                            <p style="margin-top: 3px; color: var(--brass); font-weight: 700; font-size: 7.8pt;">Target Partners: Free League Publishing, Studio Agate, Awaken Realms, Lucky Duck Games.</p>
+                        </div>
+                        <div class="box-clair">
+                            <div class="box-title"><span>02. Museum-Grade Resin Statues (1/6 &amp; 1/4)</span><span class="tag">High Margin</span></div>
+                            <p>Numbered fine-art polystone sculptures (Maelle, Gustave, Verso, The Paintress) positioned as gallery pieces matching the game's painterly aesthetic.</p>
+                            <p style="margin-top: 3px; color: var(--brass); font-weight: 700; font-size: 7.8pt;">Target Partners: PureArts, Tsume Art, First 4 Figures, Prime 1 Studio.</p>
+                        </div>
+                        <div class="box-clair">
+                            <div class="box-title"><span>03. French Craftsmanship &amp; Cultural Activations</span><span class="tag">Brand Prestige</span></div>
+                            <p>Extend Orcival and Le Beret Francais into leather expedition journals, artisan home scents ("Lumiere" candle), and pop-up gallery or symphonic events.</p>
+                            <p style="margin-top: 3px; color: var(--brass); font-weight: 700; font-size: 7.8pt;">Target Partners: French heritage ateliers, Parisian concept stores, cultural venues.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Sandfall Interactive | Licensing Manager Strategic Pitch</span>
+                <span>Paul BENGHERBI | 02 / 06</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: CLAIR E-COMMERCE SHOWCASE (Clean frame, real prototype images) -->
+        <section class="slide clair">
+            <div class="slide-header">
+                <div>
+                    <div class="kicker">02 / E-Commerce &amp; Platform Showcase</div>
+                    <h2 class="slide-title">L'Atelier 33: Unified Collector Storefront Concept</h2>
+                </div>
+                <span class="slide-num">03 / 06</span>
+            </div>
+            <div class="content">
+                <div class="showcase-grid">
+                    <div class="store-frame">
+                        <div class="store-frame-head">
+                            <span>L'ATELIER 33 / EXPEDITION33.COM CONCEPT</span>
+                            <span style="color: var(--brass-light);">Interactive Prototype Included</span>
+                        </div>
+                        <div class="store-frame-body">
+                            <div class="mini-prod">
+                                <img src="assets/real_monolith_set.jpg" alt="The Monolith Set">
+                                <div class="mini-prod-txt">
+                                    <strong>01. The Monolith Set</strong>
+                                    119.99 EUR (Verified Retail)<br>Pix'n Love &amp; Laced Records
+                                </div>
+                            </div>
+                            <div class="mini-prod">
+                                <img src="assets/real_artbook_alicia.jpg" alt="The Art of Clair Obscur">
+                                <div class="mini-prod-txt">
+                                    <strong>02. The Art of Clair Obscur</strong>
+                                    39.90 EUR Standard + Alicia Ed.<br>Editions Pix'n Love (300+ pp.)
+                                </div>
+                            </div>
+                            <div class="mini-prod">
+                                <img src="assets/real_esquie_plush.jpg" alt="Esquie Official Plush">
+                                <div class="mini-prod-txt">
+                                    <strong>03. Esquie Official Plush</strong>
+                                    44.95 EUR (12-inch) + 6-inch Mini<br>IGN Store &amp; Pix'n Love
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px; justify-content: space-between;">
+                        <div class="box-clair">
+                            <div class="box-title" style="font-size: 11.5pt;"><span>One Editorial Hub</span></div>
+                            <p>Groups Phase 1 live partners (Pix'n Love, Laced, Fangamer) and Phase 2 drops in one place with UTM tracking and waitlist capture.</p>
+                        </div>
+                        <div class="box-clair">
+                            <div class="box-title" style="font-size: 11.5pt;"><span>3-Tier Distribution</span></div>
+                            <p>Partner D2C for core merch, Gamefound/Kickstarter for tabletop (zero inventory risk), and selective French retail for heritage capsules.</p>
+                        </div>
+                        <div class="box-clair">
+                            <div class="box-title" style="font-size: 11.5pt;"><span>Basket Cross-Sell</span></div>
+                            <p>Cart bundles pair new Phase 2 releases with Laced OST vinyls and Pix'n Love artbooks to lift partner sell-through and royalties.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Full interactive HTML prototype attached in folder: ATELIER_33_ECOMMERCE_PROTOTYPE/index.html</span>
+                <span>Paul BENGHERBI | 03 / 06</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: CLAIR BRAND FIT MATRIX -->
+        <section class="slide clair">
+            <div class="slide-header">
+                <div>
+                    <div class="kicker">03 / Partner Qualification &amp; IP Protection</div>
+                    <h2 class="slide-title">100-Point Brand Fit Scoring Matrix</h2>
+                </div>
+                <span class="slide-num">04 / 06</span>
+            </div>
+            <div class="content">
+                <div class="kpi-row" style="margin-bottom: 14px;">
+                    <div class="box-clair" style="padding: 9px 11px;">
+                        <div style="font-family: var(--font-display); font-size: 14pt; color: var(--brass);">35 pts</div>
+                        <strong style="font-size: 8.5pt;">Artistic &amp; Brand Fit</strong>
+                        <p style="font-size: 7.5pt; color: var(--ink-muted);">Belle Epoque respect, material quality, craft level.</p>
+                    </div>
+                    <div class="box-clair" style="padding: 9px 11px;">
+                        <div style="font-family: var(--font-display); font-size: 14pt; color: var(--brass);">25 pts</div>
+                        <strong style="font-size: 8.5pt;">Commercial Terms</strong>
+                        <p style="font-size: 7.5pt; color: var(--ink-muted);">Minimum guarantee (MG), royalty rate, reliability.</p>
+                    </div>
+                    <div class="box-clair" style="padding: 9px 11px;">
+                        <div style="font-family: var(--font-display); font-size: 14pt; color: var(--brass);">20 pts</div>
+                        <strong style="font-size: 8.5pt;">Distribution &amp; PR</strong>
+                        <p style="font-size: 7.5pt; color: var(--ink-muted);">EU/US/JP reach, e-commerce UX, marketing commitment.</p>
+                    </div>
+                    <div class="box-clair" style="padding: 9px 11px;">
+                        <div style="font-family: var(--font-display); font-size: 14pt; color: var(--brass);">20 pts</div>
+                        <strong style="font-size: 8.5pt;">Low Studio Friction</strong>
+                        <p style="font-size: 7.5pt; color: var(--ink-muted);">Clean approval flow, minimal load on devs and artists.</p>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sample Opportunity</th>
+                            <th>Category</th>
+                            <th>Brand Fit (35)</th>
+                            <th>Commercial (25)</th>
+                            <th>Total Score</th>
+                            <th>Decision</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Prestige Tabletop RPG Publisher</strong> (Free League / Studio Agate)</td>
+                            <td>Tabletop</td>
+                            <td>33 / 35</td>
+                            <td>21 / 25</td>
+                            <td><strong>90 / 100</strong></td>
+                            <td><span class="tag tag-green">Fast-Track</span> Negotiate deal &amp; lore scope</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High-End 1/6 Resin Statue Studio</strong> (PureArts / Tsume Art)</td>
+                            <td>Collectibles</td>
+                            <td>32 / 35</td>
+                            <td>22 / 25</td>
+                            <td><strong>86 / 100</strong></td>
+                            <td><span class="tag tag-green">Approve</span> Cap art validation to 3 rounds</td>
+                        </tr>
+                        <tr>
+                            <td><strong>French Stationery Atelier</strong> (Limited Expedition Journal)</td>
+                            <td>French Craft</td>
+                            <td>34 / 35</td>
+                            <td>14 / 25</td>
+                            <td><strong>74 / 100</strong></td>
+                            <td><span class="tag">Conditional</span> Run as limited PR capsule</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mass-Market Fast-Fashion Licensee</strong> (Low-cost printed tees)</td>
+                            <td>Mass Apparel</td>
+                            <td>11 / 35</td>
+                            <td>19 / 25</td>
+                            <td><strong>48 / 100</strong></td>
+                            <td><span class="tag tag-red">Decline</span> High brand dilution risk</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="slide-footer">
+                <span>Governance Rule: Every partner below 80/100 is declined or restructured before reaching the Creative Team.</span>
+                <span>Paul BENGHERBI | 04 / 06</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: OBSCUR OPERATIONAL TRACKER -->
+        <section class="slide obscur">
+            <div class="slide-header">
+                <div>
+                    <div class="kicker">04 / Operational Execution &amp; Reporting</div>
+                    <h2 class="slide-title">Licensing Pipeline &amp; Creative Approval Tracker</h2>
+                </div>
+                <span class="slide-num">05 / 06</span>
+            </div>
+            <div class="content">
+                <div class="kpi-row">
+                    <div class="kpi-cell">
+                        <div class="k-num">7</div>
+                        <div class="k-lbl">Verified Live Partners</div>
+                        <div class="k-sub">Pix'n Love, Laced, IGN, Fangamer, Displate, Orcival, Beret Fr.</div>
+                    </div>
+                    <div class="kpi-cell">
+                        <div class="k-num">Weekly</div>
+                        <div class="k-lbl">Art Review Cadence</div>
+                        <div class="k-sub">Batched approvals to protect Art Direction time</div>
+                    </div>
+                    <div class="kpi-cell">
+                        <div class="k-num">&lt; 7 days</div>
+                        <div class="k-lbl">Target Approval SLA</div>
+                        <div class="k-sub">Proposed operational benchmark for partners</div>
+                    </div>
+                    <div class="kpi-cell">
+                        <div class="k-num">UTM</div>
+                        <div class="k-lbl">Attribution Standard</div>
+                        <div class="k-sub">Unified link tracking across all partner stores</div>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Partner / Project (Illustrative)</th>
+                            <th>Category</th>
+                            <th>Stage</th>
+                            <th>Internal Sync</th>
+                            <th>Next Milestone</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong style="color: var(--ivory);">Editions Pix'n Love: Reprint Wave 2</strong></td>
+                            <td>Artbook</td>
+                            <td>Live &amp; Scaling</td>
+                            <td>Marketing</td>
+                            <td>Q1 2027 Royalty Report</td>
+                            <td><span class="tag tag-green">On Track</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--ivory);">Tabletop RPG Publisher (Shortlist)</strong></td>
+                            <td>Tabletop RPG</td>
+                            <td>Contract Review</td>
+                            <td>Legal + Narrative</td>
+                            <td>MG &amp; Territory Sign-off</td>
+                            <td><span class="tag">Legal Review</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--ivory);">1/6 Collector Statue: Maelle</strong></td>
+                            <td>Collectibles</td>
+                            <td>3D Sculpt Approval</td>
+                            <td>Art Direction</td>
+                            <td>Final Paint Master Check</td>
+                            <td><span class="tag">Art Batch #4</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--ivory);">French Craft Capsule #2 (Stationery)</strong></td>
+                            <td>Lifestyle</td>
+                            <td>Sourcing &amp; Pitch</td>
+                            <td>Marketing Director</td>
+                            <td>Physical Sample Review</td>
+                            <td><span class="tag">Discovery</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="wf-row">
+                    <div class="wf-cell"><div class="n">01</div><div class="t">Prospect &amp; Score</div><div class="d">Outbound target list and inbound Brand Fit scoring.</div></div>
+                    <div class="wf-cell"><div class="n">02</div><div class="t">Deal &amp; Legal</div><div class="d">Term sheet, MG, royalties, territories, IP clauses.</div></div>
+                    <div class="wf-cell"><div class="n">03</div><div class="t">Style Guide &amp; QA</div><div class="d">Asset kit delivery and weekly batched art approvals.</div></div>
+                    <div class="wf-cell"><div class="n">04</div><div class="t">360 Co-Marketing</div><div class="d">Launch beats, social drops, press, storefront routing.</div></div>
+                    <div class="wf-cell"><div class="n">05</div><div class="t">Royalty &amp; KPI Audit</div><div class="d">Quarterly sell-through, revenue, and fan sentiment.</div></div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Ready to deploy in Google Workspace, Notion, HubSpot, or Looker Studio from week one.</span>
+                <span>Paul BENGHERBI | 05 / 06</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: CLAIR 30/60/90 & CANDIDATE FIT -->
+        <section class="slide clair">
+            <div class="slide-header">
+                <div>
+                    <div class="kicker">05 / Execution Plan &amp; Candidate Fit</div>
+                    <h2 class="slide-title">30 / 60 / 90-Day Roadmap &amp; Why Paul BENGHERBI</h2>
+                </div>
+                <span class="slide-num">06 / 06</span>
+            </div>
+            <div class="content">
+                <div class="roadmap-row">
+                    <div class="rm-col">
+                        <h4>Days 1-30: Audit &amp; Structure</h4>
+                        <ul>
+                            <li>Audit active Phase 1 contracts (Pix'n Love, Laced, Fangamer, Displate, Orcival) and 2027 milestones.</li>
+                            <li>Deploy the centralized Licensing Tracker and Approval SLA across Marketing, Art, Legal, and Production.</li>
+                            <li>Package a Partner Brand Kit to cut down repetitive asset questions.</li>
+                        </ul>
+                    </div>
+                    <div class="rm-col">
+                        <h4>Days 31-60: Filter &amp; Prospect</h4>
+                        <ul>
+                            <li>Score the inbound licensing backlog using the 100-point Brand Fit Matrix.</li>
+                            <li>Launch targeted outbound outreach to 12-15 priority Phase 2 partners (Tabletop, Statues, French Craft).</li>
+                            <li>Align the 2027 co-marketing calendar and digital storefront hub with the Marketing Director.</li>
+                        </ul>
+                    </div>
+                    <div class="rm-col">
+                        <h4>Days 61-90: Negotiate &amp; Scale</h4>
+                        <ul>
+                            <li>Bring 3 to 5 priority Phase 2 deals into term sheet and legal negotiation.</li>
+                            <li>Deliver the first Q1 2027 Licensing &amp; Brand Performance Report (royalties, pipeline, engagement KPIs).</li>
+                            <li>Start early licensing groundwork for Sandfall Interactive's upcoming projects.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="box-clair" style="border: 1px solid var(--ink);">
+                    <div class="box-title" style="margin-bottom: 8px;">
+                        <span>Why My Background Fits This Role</span>
+                        <span style="font-family: var(--font-body); font-size: 8pt; color: var(--ink-muted);">Available January 2027 | Montpellier Mobility | Paris &amp; International Travel</span>
+                    </div>
+                    <div class="roadmap-row" style="margin-bottom: 0;">
+                        <div>
+                            <strong style="font-size: 8.8pt;">01. Cultural IP Negotiation (YOMU)</strong>
+                            <p style="font-size: 8pt; color: var(--ink-muted); margin-top: 2px;">Prospected and negotiated with 50+ museums across France, Spain, and the UK, working with directors who protect their editorial integrity closely.</p>
+                        </div>
+                        <div>
+                            <strong style="font-size: 8.8pt;">02. Creative Hospitality (Soho House)</strong>
+                            <p style="font-size: 8pt; color: var(--ink-muted); margin-top: 2px;">9 years leading operations, P&amp;L, supplier contracts, and VIP cultural events in international environments. Fluent English (C1/C2).</p>
+                        </div>
+                        <div>
+                            <strong style="font-size: 8.8pt;">03. Outbound &amp; Ops Rigor (Rocket School)</strong>
+                            <p style="font-size: 8pt; color: var(--ink-muted); margin-top: 2px;">Hands-on CRM architecture (HubSpot), outreach (&gt;65% open rate), and KPI reporting (Looker Studio, Google Workspace).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Paul BENGHERBI | bengherbi.paul@gmail.com | +33 7 67 05 42 51 | linkedin.com/in/paul-bengherbi</span>
+                <span>Thank you for your review | 06 / 06</span>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
+
