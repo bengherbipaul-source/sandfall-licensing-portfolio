@@ -91,13 +91,21 @@
       position: relative;
       z-index: 2;
       padding: 28px 36px;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       font-size: 12px;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: rgba(244, 239, 230, 0.78);
+    }
+    .entry-plate { text-align: center; }
+    .entry-fast { justify-self: end; }
+    .entry-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
     }
     .entry-mono {
       font-family: var(--font-display);
@@ -143,33 +151,24 @@
     #enter-btn {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 15px 30px;
-      border-radius: 999px;
-      border: 1px solid rgba(209, 173, 110, 0.55);
-      background: rgba(11, 9, 7, 0.72);
-      backdrop-filter: blur(8px);
+      gap: 14px;
+      padding: 15px 34px;
+      border-radius: 0;
+      border: 1px solid rgba(209, 173, 110, 0.72);
+      background: rgba(11, 9, 7, 0.58);
       color: var(--ivory);
       font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s, border-color 0.25s, transform 0.2s;
+      transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease;
     }
     #enter-btn:hover {
       background: var(--ivory);
       color: var(--obsidian);
       border-color: var(--ivory);
-      transform: translateY(-1px);
-    }
-    #enter-btn .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--brass-light);
-      box-shadow: 0 0 10px var(--brass-light);
     }
     .entry-direct {
       font-size: 12.5px;
@@ -1100,7 +1099,6 @@
     <div class="entry-invite">
       <div class="entry-title-preview">Licensing <em>for Clair Obscur</em></div>
       <button id="enter-btn" type="button" onclick="enterAtelier()">
-        <span class="dot" aria-hidden="true"></span>
         Enter the atelier
         <span aria-hidden="true">&#8594;</span>
       </button>
