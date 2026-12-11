@@ -884,14 +884,38 @@
         }
 
         @media (max-width: 960px) {
+            .top-strip { display: none; }
+            header { padding: 0 16px; }
+            .nav-inner { min-height: 50px; flex-wrap: wrap; padding: 8px 0 0; gap: 6px; }
+            .brand-main { font-size: 15px; letter-spacing: 2.5px; }
+            .brand-sub { display: none; }
+            .btn-nav { padding: 5px 10px; font-size: 10px; }
+            .tab-nav {
+                order: 3;
+                width: 100%;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                border-top: 1px solid var(--line-dark);
+                gap: 0;
+                scrollbar-width: none;
+            }
+            .tab-nav::-webkit-scrollbar { display: none; }
+            .nav-tab {
+                padding: 10px 12px;
+                font-size: 10px;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
             .hero-split, .fact-grid, .grid-2-asym, .featured-piece, .catalog-grid, .scorer-grid, .wf-grid, .roadmap-grid, .modal-box {
                 grid-template-columns: 1fr;
             }
-            header, .top-strip, .section-obscur, .section-clair, footer {
-                padding-left: 20px;
-                padding-right: 20px;
+            .hero-img-frame img { height: 240px; }
+            .featured-info { border-left: none; border-top: 1px solid var(--line-light); padding: 24px; }
+            .section-obscur, .section-clair, footer {
+                padding: 36px 18px;
             }
-            .nav-tab { padding: 12px 10px; }
+            table { display: block; overflow-x: auto; white-space: nowrap; }
         }
     </style>
 </head>
@@ -912,11 +936,11 @@
             </a>
 
             <nav class="tab-nav">
-                <button class="nav-tab active" data-view="overview" onclick="switchView('overview')">01. IP Audit</button>
-                <button class="nav-tab" data-view="storefront" onclick="switchView('storefront')">02. Storefront Prototype</button>
-                <button class="nav-tab" data-view="governance" onclick="switchView('governance')">03. Brand Fit &amp; Anti-Bootleg</button>
-                <button class="nav-tab" data-view="operations" onclick="switchView('operations')">04. Ops &amp; 90-Day Plan</button>
-                <button class="nav-tab" data-view="profile" onclick="switchView('profile')">05. Candidate Profile</button>
+                <button class="nav-tab active" data-view="overview" onclick="switchView('overview')">IP Audit</button>
+                <button class="nav-tab" data-view="storefront" onclick="switchView('storefront')">Storefront</button>
+                <button class="nav-tab" data-view="governance" onclick="switchView('governance')">Brand Fit &amp; IP</button>
+                <button class="nav-tab" data-view="operations" onclick="switchView('operations')">Ops &amp; 90-Day Plan</button>
+                <button class="nav-tab" data-view="profile" onclick="switchView('profile')">Profile</button>
             </nav>
 
             <div class="nav-right">
@@ -984,26 +1008,26 @@
                 </div>
 
                 <div class="grid-2-asym">
-                    <div class="editorial-box">
-                        <div class="kicker" style="margin-bottom: 4px;">Core Diagnosis</div>
-                        <h3>Three Concrete Licensing Challenges for 2027</h3>
-                        <ul>
-                            <li><strong>Storefront Fragmentation:</strong> Official merch is split across 7 separate partner websites. Fans struggle to find every legitimate product in one place, limiting cross-sell between artbooks, vinyls, and plushies.</li>
-                            <li><strong>Sold-Out Demand Leakage:</strong> Rapid sell-outs on high-demand SKUs (Monolith Set at 119.99 EUR, Alicia Collector's Edition) push eager buyers toward third-party resellers when no unified waitlist exists.</li>
-                            <li><strong>Unofficial Bootlegs &amp; Dropshipping:</strong> Etsy and social ad stores are flooded with low-effort AI prints, stolen promo art, and counterfeit Esquie plushies taking revenue away from the studio.</li>
+                    <div style="background-color: var(--obsidian); color: var(--ivory); border: 1px solid var(--line-dark); padding: 28px;">
+                        <div class="kicker" style="color: var(--brass-light); margin-bottom: 6px;">Core Diagnosis</div>
+                        <h3 style="font-family: var(--font-serif); font-size: 24px; font-weight: 600; margin-bottom: 12px; color: var(--ivory);">Three Concrete Licensing Challenges for 2027</h3>
+                        <ul style="padding-left: 16px;">
+                            <li style="margin-bottom: 8px; color: #CFC8BA; font-size: 13.5px;"><strong style="color: var(--ivory);">Storefront Fragmentation:</strong> Official merch is split across 7 separate partner websites. Fans struggle to find every legitimate product in one place, limiting cross-sell between artbooks, vinyls, and plushies.</li>
+                            <li style="margin-bottom: 8px; color: #CFC8BA; font-size: 13.5px;"><strong style="color: var(--ivory);">Sold-Out Demand Leakage:</strong> Rapid sell-outs on high-demand SKUs (Monolith Set at 119.99 EUR, Alicia Collector's Edition) push eager buyers toward third-party resellers when no unified waitlist exists.</li>
+                            <li style="color: #CFC8BA; font-size: 13.5px;"><strong style="color: var(--ivory);">Unofficial Bootlegs &amp; Dropshipping:</strong> Etsy and social ad stores are flooded with low-effort AI prints, stolen promo art, and counterfeit Esquie plushies taking revenue away from the studio.</li>
                         </ul>
                     </div>
 
                     <div class="editorial-box">
-                        <div class="kicker" style="margin-bottom: 4px;">Portfolio Navigation</div>
+                        <div class="kicker" style="margin-bottom: 6px;">Portfolio Navigation</div>
                         <h3>What You Can Test Inside This Site</h3>
                         <ul>
-                            <li><strong>02. Storefront Prototype:</strong> A functional e-commerce hub uniting Sandfall's 6 real best-selling product lines with verified retail pricing, cart cross-sell, and a toggleable Licensing Manager View.</li>
-                            <li><strong>03. Brand Fit &amp; Anti-Bootleg:</strong> An interactive 100-point partner evaluation tool and a balanced policy separating industrial counterfeiters from genuine independent fan artisans.</li>
-                            <li><strong>04. Ops &amp; 90-Day Plan:</strong> A filterable tracker of the 7 real partners, a 5-step creative approval workflow protecting Art Direction time, and a concrete Jan-Mar 2027 execution roadmap.</li>
+                            <li><strong>Storefront Prototype:</strong> A functional e-commerce hub uniting Sandfall's 6 real official product lines with verified retail pricing, cart cross-sell, and a toggleable Licensing Manager View.</li>
+                            <li><strong>Brand Fit &amp; IP Protection:</strong> An interactive 100-point partner evaluation tool and a balanced policy separating industrial counterfeiters from genuine independent fan artisans.</li>
+                            <li><strong>Ops &amp; 90-Day Plan:</strong> A filterable tracker of the 7 verified partners, a 5-step creative approval workflow protecting Art Direction time, and a concrete Jan-Mar 2027 execution roadmap.</li>
                         </ul>
                         <div style="margin-top: 18px;">
-                            <button class="btn-ink" onclick="switchView('storefront')">Go to 02. Storefront Prototype</button>
+                            <button class="btn-ink" onclick="switchView('storefront')">Open Storefront Prototype</button>
                         </div>
                     </div>
                 </div>
@@ -1019,8 +1043,8 @@
             <div class="container">
                 <div class="store-toolbar">
                     <div>
-                        <div class="kicker" style="margin-bottom: 4px;">02 / Unified Merch Hub Prototype</div>
-                        <h2>Real Official Best-Sellers &amp; Verified Pricing</h2>
+                        <div class="kicker" style="margin-bottom: 4px;">Unified Merch Hub Prototype</div>
+                        <h2>Real Official Editions &amp; Verified Pricing</h2>
                     </div>
                     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                         <div class="filter-row">
@@ -1045,7 +1069,7 @@
     <main id="view-governance" class="view-panel">
         <section class="section-clair">
             <div class="container">
-                <div class="kicker">03 / Partner Qualification Tool</div>
+                <div class="kicker">Partner Qualification Tool</div>
                 <h2>Interactive 100-Point Brand Fit Scorer</h2>
                 <p class="lead-serif">Test how incoming licensing proposals are screened objectively before reaching Sandfall's Art Direction or Legal teams. Adjust the sliders or load a preset scenario.</p>
 
@@ -1106,7 +1130,7 @@
                 <h2>Anti-Counterfeit &amp; Unofficial Merch Policy</h2>
                 <div class="grid-2-asym" style="margin-top: 28px;">
                     <div style="border: 1px solid var(--line-dark); background-color: var(--obsidian-soft); padding: 28px;">
-                        <div class="kicker">Priority 01 / Enforce</div>
+                        <div class="kicker">Enforce</div>
                         <h3 style="font-family: var(--font-serif); font-size: 24px; color: var(--ivory); margin-bottom: 10px;">Industrial Bootlegs &amp; Dropshipping Scams</h3>
                         <p style="color: #CFC8BA; font-size: 13.5px; margin-bottom: 12px;">The Expedition 33 community has already flagged fake Esquie plushies, stolen key-art hoodies, and low-effort AI prints sold via dropshipping on Etsy and social ad stores.</p>
                         <ul style="padding-left: 16px; color: #B8B2A6; font-size: 13px;">
@@ -1117,7 +1141,7 @@
                     </div>
 
                     <div style="border: 1px solid var(--line-dark); background-color: var(--obsidian-soft); padding: 28px;">
-                        <div class="kicker">Priority 02 / Respect</div>
+                        <div class="kicker">Respect</div>
                         <h3 style="font-family: var(--font-serif); font-size: 24px; color: var(--ivory); margin-bottom: 10px;">Genuine Independent Fan Artisans</h3>
                         <p style="color: #CFC8BA; font-size: 13.5px; margin-bottom: 12px;">Independent creators making handmade crochet patterns, cosplay props, or small-batch 3D stands are passionate ambassadors who strengthen community culture.</p>
                         <ul style="padding-left: 16px; color: #B8B2A6; font-size: 13px;">
@@ -1131,20 +1155,20 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 04: VERIFIED PARTNER TRACKER & 90-DAY ROADMAP                    -->
+    <!-- VIEW 04: VERIFIED PARTNER TRACKER & 90-DAY ROADMAP (REBALANCED)       -->
     <!-- ===================================================================== -->
     <main id="view-operations" class="view-panel">
-        <section class="section-obscur">
+        <section class="section-clair">
             <div class="container">
                 <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
                     <div>
-                        <div class="kicker">04 / Verified Active Partners (Zero Invented Metrics)</div>
+                        <div class="kicker">Verified Active Partners (Zero Invented Metrics)</div>
                         <h2>Live Goodies Ecosystem &amp; 2027 Priorities</h2>
                     </div>
                     <div class="filter-row">
-                        <button class="filter-tab active" style="color: var(--ivory); border-color: var(--line-dark);" onclick="filterPartners('ALL', this)">All 7 Partners</button>
-                        <button class="filter-tab" style="color: var(--ivory); border-color: var(--line-dark);" onclick="filterPartners('Collector', this)">Collector &amp; Books</button>
-                        <button class="filter-tab" style="color: var(--ivory); border-color: var(--line-dark);" onclick="filterPartners('Apparel', this)">Apparel &amp; Heritage</button>
+                        <button class="filter-tab active" onclick="filterPartners('ALL', this)">All 7 Partners</button>
+                        <button class="filter-tab" onclick="filterPartners('Collector', this)">Collector &amp; Books</button>
+                        <button class="filter-tab" onclick="filterPartners('Apparel', this)">Apparel &amp; Heritage</button>
                     </div>
                 </div>
 
@@ -1159,13 +1183,19 @@
                     </thead>
                     <tbody id="partner-table-body"></tbody>
                 </table>
+            </div>
+        </section>
 
+        <section class="section-obscur">
+            <div class="container">
+                <div class="kicker">Operational Workflow</div>
+                <h2>Five-Stage Partner &amp; Creative Approval Flow</h2>
                 <div class="wf-grid">
-                    <div class="wf-step"><div class="n">01</div><h4>Prospect &amp; Score</h4><p>Screen inbound requests and target 2027 partners with the 100-point matrix.</p></div>
-                    <div class="wf-step"><div class="n">02</div><h4>Deal &amp; Legal</h4><p>Coordinate MG, royalty tiers, territories, and trademark clauses with Legal.</p></div>
-                    <div class="wf-step"><div class="n">03</div><h4>Batched Art QA</h4><p>Deliver partner style guides and batch creative approvals weekly to protect Art Dir.</p></div>
-                    <div class="wf-step"><div class="n">04</div><h4>360 Co-Marketing</h4><p>Sync social beats, press assets, and UTM-tracked storefront routing.</p></div>
-                    <div class="wf-step"><div class="n">05</div><h4>Royalty &amp; KPI Audit</h4><p>Track quarterly sell-through, stockout waitlists, and partner compliance.</p></div>
+                    <div class="wf-step"><h4>Prospect &amp; Score</h4><p>Screen inbound requests and target 2027 partners with the 100-point matrix.</p></div>
+                    <div class="wf-step"><h4>Deal &amp; Legal</h4><p>Coordinate MG, royalty tiers, territories, and trademark clauses with Legal.</p></div>
+                    <div class="wf-step"><h4>Batched Art QA</h4><p>Deliver partner style guides and batch creative approvals weekly to protect Art Dir.</p></div>
+                    <div class="wf-step"><h4>360 Co-Marketing</h4><p>Sync social beats, press assets, and UTM-tracked storefront routing.</p></div>
+                    <div class="wf-step"><h4>Royalty &amp; KPI Audit</h4><p>Track quarterly sell-through, stockout waitlists, and partner compliance.</p></div>
                 </div>
             </div>
         </section>
@@ -1213,7 +1243,7 @@
                 <div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; border-bottom: 1px solid var(--line-light); padding-bottom: 28px; margin-bottom: 12px;">
                     <img src="assets/photo_paul_bengherbi.jpg" alt="Paul Bengherbi" style="width: 112px; height: 112px; object-fit: cover; border: 1px solid var(--ink); flex-shrink: 0;">
                     <div>
-                        <div class="kicker">05 / Candidate Profile</div>
+                        <div class="kicker">Candidate Profile</div>
                         <h2>Paul BENGHERBI: Licensing, Partnerships &amp; Operations</h2>
                         <p class="lead-serif" style="margin-top: 8px; max-width: 720px;">Based in Aix-en-Provence (1h30 from Montpellier, full mobility for Montpellier office, Paris, and international travel). Available immediately from January 2027. Fluent English (C1/C2) and Native French.</p>
                     </div>
@@ -1221,7 +1251,7 @@
 
                 <div class="roadmap-grid">
                     <div class="rm-box">
-                        <h3>01. Brand-Sensitive B2B (YOMU)</h3>
+                        <h3>Brand-Sensitive B2B (YOMU)</h3>
                         <ul>
                             <li>Prospected and negotiated with 50+ museums and cultural institutions across France, Spain, and the UK.</li>
                             <li>Worked daily with decision-makers who protect their editorial and artistic integrity closely.</li>
@@ -1229,7 +1259,7 @@
                         </ul>
                     </div>
                     <div class="rm-box">
-                        <h3>02. Premium Craft &amp; Events</h3>
+                        <h3>Premium Craft &amp; Events</h3>
                         <ul>
                             <li>9 years of operational and P&amp;L leadership in creative hospitality, including Soho House Paris.</li>
                             <li>Direct supplier contract negotiation, VIP community events, and international bilingual environments.</li>
@@ -1237,7 +1267,7 @@
                         </ul>
                     </div>
                     <div class="rm-box">
-                        <h3>03. CRM, Tracking &amp; Analytics</h3>
+                        <h3>CRM, Tracking &amp; Analytics</h3>
                         <ul>
                             <li>Proven B2B commercial execution and partnership pipeline management across YOMU, Carbon Score, and BGB Formation.</li>
                             <li>Hands-on mastery of Google Workspace, Microsoft Office, HubSpot CRM, and Looker Studio KPI reporting.</li>
@@ -1486,7 +1516,6 @@
                                 <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--brass-light); margin-bottom: 4px;">Licensing Manager Note (${first.licensing.status})</div>
                                 <div>${first.licensing.action}</div>
                             </div>
-                            <div class="index-num">${first.num}</div>
                             <div class="item-meta">${first.partner} / ${first.statusLabel}</div>
                             <h3 class="item-title" onclick="openProductModal('${first.id}')">${first.title}</h3>
                             <p style="font-size: 13.5px; color: var(--ink-muted);">${first.shortDesc}</p>
@@ -1513,8 +1542,7 @@
                     </div>
                     <div class="catalog-body">
                         <div>
-                            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
-                                <span style="font-family: var(--font-display); font-size: 20px; color: var(--brass);">${p.num}</span>
+                            <div style="margin-bottom: 6px;">
                                 <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--brass);">${p.statusLabel}</span>
                             </div>
                             <div class="item-meta">${p.partner}</div>
@@ -1549,9 +1577,9 @@
             const rows = cat === "ALL" ? PARTNERS_DATA : PARTNERS_DATA.filter(p => p.cat === cat);
             document.getElementById("partner-table-body").innerHTML = rows.map(p => `
                 <tr>
-                    <td><strong style="color: var(--ivory);">${p.name}</strong></td>
+                    <td><strong style="color: var(--ink);">${p.name}</strong></td>
                     <td>${p.products}</td>
-                    <td style="color: var(--brass-light); font-weight: 700;">${p.price}</td>
+                    <td style="color: var(--brass); font-weight: 700;">${p.price}</td>
                     <td>${p.action}</td>
                 </tr>
             `).join("");
