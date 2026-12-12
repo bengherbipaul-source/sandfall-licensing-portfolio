@@ -730,8 +730,8 @@
     .plan-cards {
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
     }
     .plan-card {
       position: relative;
@@ -1242,7 +1242,7 @@
     <header class="entry-furniture">
       <span class="entry-mono">PB<i>.</i></span>
       <span class="entry-plate">L'Atelier 33</span>
-      <a class="entry-fast" href="cv.html" target="_blank">Direct to Résumé &#8599;</a>
+      <a class="entry-fast" href="deck.html" target="_blank">Strategy Deck &#8599;</a>
     </header>
 
     <div class="entry-invite">
@@ -1289,8 +1289,6 @@
         <button class="pill" data-view="storefront" onclick="switchView('storefront')">Storefront</button>
         <button class="pill" data-view="governance" onclick="switchView('governance')">Brand Fit</button>
         <button class="pill" data-view="operations" onclick="switchView('operations')">90-Day Plan</button>
-        <button class="pill" data-view="profile" onclick="switchView('profile')">Profile</button>
-        <a class="pill" href="cv.html" target="_blank">Résumé</a>
         <a class="pill" href="deck.html" target="_blank">Deck</a>
         <button class="pill" onclick="reopenAtelier()" title="Replay Chiaroscuro Entrance">Atelier &#8630;</button>
         <button class="pill pill-accent" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
@@ -1364,7 +1362,7 @@
         <div class="plan-head">
           <div>
             <div class="kicker">Interactive Portfolio</div>
-            <h2>The plan, in five parts</h2>
+            <h2>The plan, in four parts</h2>
           </div>
         </div>
 
@@ -1408,17 +1406,6 @@
               <div>
                 <div class="plan-title" style="margin-top: 0;">First 90 days</div>
                 <p class="plan-desc">Partner tracker, Jan–Mar 2027 plan, and Road to Stade de France 2028.</p>
-              </div>
-              <div class="plan-meta"><i>Open &#8594;</i></div>
-            </div>
-          </li>
-
-          <li class="plan-card" data-ch="profile" onclick="switchView('profile')">
-            <img class="plan-card-img" src="assets/photo_paul_bengherbi.jpg" alt="Paul Bengherbi" style="object-position: center 20%;" loading="lazy">
-            <div class="plan-card-body">
-              <div>
-                <div class="plan-title" style="margin-top: 0;">About me</div>
-                <p class="plan-desc">YOMU, Soho House, ManyVerse RPG case study, English résumé, 6-slide deck, and direct contact.</p>
               </div>
               <div class="plan-meta"><i>Open &#8594;</i></div>
             </div>
@@ -1665,7 +1652,7 @@
       <div class="chapter-bar-inner">
         <button class="chapter-link" onclick="switchView('governance')">&#8592; Partners &amp; Fakes</button>
         <span>First 90 Days</span>
-        <button class="chapter-link" onclick="switchView('profile')">About Me &#8594;</button>
+        <button class="chapter-link" onclick="switchView('home')">Back to the plan &#8594;</button>
       </div>
     </div>
 
