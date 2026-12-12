@@ -1420,7 +1420,7 @@
           </li>
 
           <li class="plan-card" data-ch="governance" onclick="switchView('governance')">
-            <img class="plan-card-img" src="assets/real_esquie_plush.jpg" alt="Esquie Official Plush" loading="lazy">
+            <img class="plan-card-img" src="assets/real_esquie_plush.jpg?v=2" alt="Esquie Official Plush" loading="lazy">
             <div class="plan-card-body">
               <div>
                 <div class="plan-title" style="margin-top: 0;">Partners &amp; fakes</div>
@@ -1449,14 +1449,6 @@
   <!-- VIEW 01: THE IP TODAY (VERIFIED AUDIT)                                -->
   <!-- ===================================================================== -->
   <main id="view-audit" class="view-panel">
-    <div class="chapter-bar">
-      <div class="chapter-bar-inner">
-        <button class="chapter-link" onclick="switchView('home')">&#8592; The plan</button>
-        <span>The IP Today</span>
-        <button class="chapter-link" onclick="switchView('storefront')">Restock Pilot &amp; Hub &#8594;</button>
-      </div>
-    </div>
-
     <section class="section-clair">
       <div class="container">
         <div class="kicker">Verified Public Landscape (Checked December 2026)</div>
@@ -1506,14 +1498,6 @@
   <!-- VIEW 02: RESTOCK PILOT + UNIFIED STOREFRONT HUB                       -->
   <!-- ===================================================================== -->
   <main id="view-storefront" class="view-panel">
-    <div class="chapter-bar">
-      <div class="chapter-bar-inner">
-        <button class="chapter-link" onclick="switchView('audit')">&#8592; The IP Today</button>
-        <span>Restock Pilot &amp; Storefront Hub</span>
-        <button class="chapter-link" onclick="switchView('governance')">Partners &amp; Fakes &#8594;</button>
-      </div>
-    </div>
-
     <section class="section-clair">
       <div class="container">
         <!-- RESTOCK PILOT (FROM VERCEL IDEA) -->
@@ -1579,14 +1563,6 @@
   <!-- VIEW 03: PARTNERS & FAKES (100-POINT SCORER + LEGAL-ALIGNED POLICY)   -->
   <!-- ===================================================================== -->
   <main id="view-governance" class="view-panel">
-    <div class="chapter-bar">
-      <div class="chapter-bar-inner">
-        <button class="chapter-link" onclick="switchView('storefront')">&#8592; Restock Pilot &amp; Hub</button>
-        <span>Partners &amp; Fakes</span>
-        <button class="chapter-link" onclick="switchView('operations')">First 90 Days &#8594;</button>
-      </div>
-    </div>
-
     <section class="section-clair">
       <div class="container">
         <div class="kicker">Partner Qualification Tool</div>
@@ -1678,14 +1654,6 @@
   <!-- VIEW 04: FIRST 90 DAYS & PARTNER TRACKER                              -->
   <!-- ===================================================================== -->
   <main id="view-operations" class="view-panel">
-    <div class="chapter-bar">
-      <div class="chapter-bar-inner">
-        <button class="chapter-link" onclick="switchView('governance')">&#8592; Partners &amp; Fakes</button>
-        <span>First 90 Days</span>
-        <button class="chapter-link" onclick="switchView('home')">Back to the plan &#8594;</button>
-      </div>
-    </div>
-
     <section class="section-clair">
       <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
@@ -1990,7 +1958,7 @@
         title: "Esquie Official Plush Replica (12-inch & 6-inch Mini)",
         price: 44.95,
         priceDisplay: "44.95 EUR",
-        image: "assets/real_esquie_plush.jpg",
+        image: "assets/real_esquie_plush.jpg?v=2",
         shortDesc: "Official plush replica of the fan-favorite companion Esquie, available in a 12-inch standard version (44.95 EUR / $44.99 on IGN Store) and a 6-inch mini variant.",
         fullDesc: "Verified IGN Store pricing: 44.95 EUR / $44.99 for the 12-inch plush replica, complemented by a 6-inch mini plush variant. High community demand also triggered counterfeit listings flagged by Sandfall in May 2025.",
         variants: [
@@ -2082,7 +2050,7 @@
         <article class="featured-piece">
           <div class="featured-media ${first.hoverImage ? 'has-hover' : ''}" onclick="openProductModal('${first.id}')">
             <img src="${first.image}" alt="${first.title}">
-            ${first.hoverImage ? `<img class="hover-img" src="${first.hoverImage}" alt="${first.title} alternate view"><span class="hover-hint">Hover: Breton Shirt</span>` : ''}
+            ${first.hoverImage ? `<img class="hover-img" src="${first.hoverImage}" alt="${first.title} alternate view">` : ''}
           </div>
           <div class="featured-info">
             <div>
@@ -2114,7 +2082,7 @@
             </div>
             <div class="prod-media ${p.hoverImage ? 'has-hover' : ''}" onclick="openProductModal('${p.id}')">
               <img src="${p.image}" alt="${p.title}">
-              ${p.hoverImage ? `<img class="hover-img" src="${p.hoverImage}" alt="${p.title} alternate view"><span class="hover-hint">Hover: Breton Shirt</span>` : ''}
+              ${p.hoverImage ? `<img class="hover-img" src="${p.hoverImage}" alt="${p.title} alternate view">` : ''}
             </div>
             <div class="prod-body">
               <div class="prod-partner">${p.partner}</div>
