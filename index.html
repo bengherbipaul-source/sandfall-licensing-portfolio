@@ -467,7 +467,7 @@
       position: absolute;
       top: 44px;
       left: -16px;
-      width: 280px;
+      width: 284px;
       background: rgba(15, 12, 9, 0.96);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(209, 173, 110, 0.4);
@@ -480,9 +480,6 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(14px) scale(0.96);
-      transform-origin: top left;
-      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
     }
     .spot-card::before {
       content: "";
@@ -492,20 +489,7 @@
       width: 0;
       height: 2px;
       background: var(--brass-light);
-      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .spots li:hover .spot-card,
-    .spots li:focus-within .spot-card,
-    .spots li.open .spot-card {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-    .spots li:hover .spot-card::before,
-    .spots li:focus-within .spot-card::before,
-    .spots li.open .spot-card::before {
-      width: 100%;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .spot-card b {
       display: block;
@@ -514,6 +498,107 @@
       color: var(--brass-light);
       margin-bottom: 5px;
       font-weight: 500;
+    }
+    .spot-card .spot-copy { display: block; }
+
+    /* Spot 1: Editorial Vertical Curtain Reveal */
+    .spots li:nth-child(1) .spot-card {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(-6px);
+      transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+    }
+    .spots li:nth-child(1) .spot-card b,
+    .spots li:nth-child(1) .spot-card .spot-copy {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease 0.1s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+    .spots li:nth-child(1) .spot-card .spot-copy { transition-delay: 0.18s; }
+    .spots li:nth-child(1):hover .spot-card,
+    .spots li:nth-child(1):focus-within .spot-card,
+    .spots li:nth-child(1).open .spot-card {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
+    }
+    .spots li:nth-child(1):hover .spot-card b,
+    .spots li:nth-child(1):hover .spot-card .spot-copy,
+    .spots li:nth-child(1):focus-within .spot-card b,
+    .spots li:nth-child(1):focus-within .spot-card .spot-copy,
+    .spots li:nth-child(1).open .spot-card b,
+    .spots li:nth-child(1).open .spot-card .spot-copy {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Spot 2: Lateral Slide + Focus Blur Reveal */
+    .spots li:nth-child(2) .spot-card {
+      transform: translateX(-22px);
+      filter: blur(5px);
+      transition: opacity 0.38s ease, transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease, visibility 0.38s;
+    }
+    .spots li:nth-child(2) .spot-card .spot-copy {
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: opacity 0.38s ease 0.14s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+    }
+    .spots li:nth-child(2):hover .spot-card,
+    .spots li:nth-child(2):focus-within .spot-card,
+    .spots li:nth-child(2).open .spot-card {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+      filter: blur(0);
+    }
+    .spots li:nth-child(2):hover .spot-card .spot-copy,
+    .spots li:nth-child(2):focus-within .spot-card .spot-copy,
+    .spots li:nth-child(2).open .spot-card .spot-copy {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Spot 3: 3D Perspective Unfold + Tracking Settle */
+    .spots li:nth-child(3) .spot-card {
+      transform-origin: top center;
+      transform: perspective(650px) rotateX(-18deg) translateY(10px);
+      transition: opacity 0.38s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s;
+    }
+    .spots li:nth-child(3) .spot-card b {
+      letter-spacing: 2.6px;
+      transition: letter-spacing 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spots li:nth-child(3) .spot-card .spot-copy {
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.4s ease 0.15s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+    .spots li:nth-child(3):hover .spot-card,
+    .spots li:nth-child(3):focus-within .spot-card,
+    .spots li:nth-child(3).open .spot-card {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: perspective(650px) rotateX(0deg) translateY(0);
+    }
+    .spots li:nth-child(3):hover .spot-card b,
+    .spots li:nth-child(3):focus-within .spot-card b,
+    .spots li:nth-child(3).open .spot-card b {
+      letter-spacing: 0.3px;
+    }
+    .spots li:nth-child(3):hover .spot-card .spot-copy,
+    .spots li:nth-child(3):focus-within .spot-card .spot-copy,
+    .spots li:nth-child(3).open .spot-card .spot-copy {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .spots li:hover .spot-card::before,
+    .spots li:focus-within .spot-card::before,
+    .spots li.open .spot-card::before {
+      width: 100%;
     }
 
     /* ===================================================================== */
@@ -1192,21 +1277,21 @@
           <button class="spot-btn" type="button" aria-label="The Boutique" onclick="toggleSpot(this)">1</button>
           <div class="spot-card">
             <b>The Boutique</b>
-            Sandfall launched <strong>boutique.sandfall.co</strong> with Mighty Merch in November 2026, alongside <strong>apaintedsymphony.store</strong> and 7+ partner shops.
+            <span class="spot-copy">Sandfall launched <strong>boutique.sandfall.co</strong> with Mighty Merch in November 2026, alongside <strong>apaintedsymphony.store</strong> and 7+ partner shops.</span>
           </div>
         </li>
         <li style="--x: 62%; --y: 34%;">
           <button class="spot-btn" type="button" aria-label="One Pilot Product" onclick="toggleSpot(this)">2</button>
           <div class="spot-card">
             <b>One Pilot Product</b>
-            On 11 Dec 2026, Laced US showed conflicting stock signals for the Deluxe 6LP box set. First move: verify stock with Laced before testing a product-level restock alert.
+            <span class="spot-copy">On 11 Dec 2026, Laced US showed conflicting stock signals for the Deluxe 6LP box set. First move: verify stock with Laced before testing a product-level restock alert.</span>
           </div>
         </li>
         <li style="--x: 42%; --y: 54%;">
           <button class="spot-btn" type="button" aria-label="Licensed Merchandise" onclick="toggleSpot(this)">3</button>
           <div class="spot-card">
             <b>Licensed Merchandise</b>
-            In May 2025, Sandfall warned fans about unlicensed Esquie plush listings. Enforcement should target volume counterfeiters with Legal while respecting independent fan artists.
+            <span class="spot-copy">In May 2025, Sandfall warned fans about unlicensed Esquie plush listings. Enforcement should target volume counterfeiters with Legal while respecting independent fan artists.</span>
           </div>
         </li>
       </ul>
