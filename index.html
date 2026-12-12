@@ -9,12 +9,9 @@
   <meta name="description" content="Paul Bengherbi's interactive licensing portfolio for Sandfall Interactive: IP audit, US restock pilot, unified storefront hub, 100-point partner scoring, and 90-day plan.">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@400,500,600&display=swap">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400i,500i&display=swap">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap">
   <style>
     :root {
       --obsidian: #0b0907;
@@ -244,22 +241,16 @@
     }
     #wipe-33.show { opacity: 1; }
     #wipe-33.fading { opacity: 0; }
-    #wipe-33 span {
-      font-family: 'Cinzel', var(--font-display), Georgia, serif;
-      font-size: clamp(160px, 30vw, 360px);
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.04em;
-      background: linear-gradient(180deg, #fbf0d1 0%, #e0ba72 38%, #b7883b 72%, #7d5920 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 38px rgba(209, 173, 110, 0.45)) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.7));
+    #wipe-33 img {
+      width: clamp(260px, 48vw, 620px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 38px rgba(209, 173, 110, 0.5)) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.72));
       transform: scale(0.84);
       opacity: 0;
       transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
     }
-    #wipe-33.show span {
+    #wipe-33.show img {
       transform: scale(1.04);
       opacity: 1;
     }
@@ -1281,7 +1272,7 @@
     </filter>
     <path pathLength="1" filter="url(#rough)" d="M-12 6 L112 16 L-12 34 L112 46 L-12 64 L112 76 L-12 94 L112 104"/>
   </svg>
-  <div id="wipe-33" aria-hidden="true"><span>33</span></div>
+  <div id="wipe-33" aria-hidden="true"><img src="assets/official_33_gold.png" alt="33"></div>
 
   <!-- ===================================================================== -->
   <!-- 2. STICKY PILL NAVIGATION                                             -->
