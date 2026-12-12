@@ -1242,7 +1242,7 @@
     <header class="entry-furniture">
       <span class="entry-mono">PB<i>.</i></span>
       <span class="entry-plate">L'Atelier 33</span>
-      <a class="entry-fast" href="cv.html" target="_blank">Résumé, direct &#8599;</a>
+      <a class="entry-fast" href="cv.html" target="_blank">Direct to Résumé &#8599;</a>
     </header>
 
     <div class="entry-invite">
@@ -1538,7 +1538,7 @@
         <!-- UNIFIED CATALOG & STOREFRONT PROTOTYPE (OUR COMPLETE CATALOG + CART) -->
         <div class="store-toolbar">
           <div>
-            <div class="kicker" style="margin-bottom: 4px;">Partner Catalogue &amp; Unified Hub Prototype</div>
+            <div class="kicker" style="margin-bottom: 4px;">Partner Catalog &amp; Unified Hub Prototype</div>
             <h2>Real Official Editions &amp; Verified Pricing</h2>
           </div>
           <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -1674,7 +1674,7 @@
         <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
           <div>
             <div class="kicker">Verified Active Partners (Zero Invented Metrics)</div>
-            <h2>Live Goodies Ecosystem &amp; 2027 Priorities</h2>
+            <h2>Live Merch Ecosystem &amp; 2027 Priorities</h2>
           </div>
           <div class="filter-row">
             <button class="filter-tab active" onclick="filterPartners('ALL', this)">All 7 Partners</button>
@@ -1793,7 +1793,7 @@
       <div class="legal-links">
         <button onclick="openLegalModal('mentions')">Legal Notice</button>
         <button onclick="openLegalModal('cgu')">Terms of Use</button>
-        <button onclick="openLegalModal('privacy')">Privacy Policy (RGPD)</button>
+        <button onclick="openLegalModal('privacy')">Privacy Policy (GDPR)</button>
       </div>
     </div>
   </footer>
@@ -2278,13 +2278,13 @@
       const title = document.getElementById('legal-title');
       const body = document.getElementById('legal-body');
       if (type === 'mentions') {
-        title.textContent = 'Legal Notice (Mentions Légales)';
+        title.textContent = 'Legal Notice';
         body.innerHTML = "Non-commercial application portfolio published by Paul BENGHERBI (Aix-en-Provence, France) for Sandfall Interactive's Licensing Manager recruitment process. Hosted on GitHub Pages. Clair Obscur: Expedition 33 and all official artworks remain the exclusive property of Sandfall Interactive.";
       } else if (type === 'cgu') {
-        title.textContent = 'Terms of Use (CGU)';
+        title.textContent = 'Terms of Use';
         body.innerHTML = "This interactive portfolio demonstrates licensing analysis, restock pilot methodology, storefront UX, and partner governance. No real orders, email alerts, or payments are processed.";
       } else {
-        title.textContent = 'Privacy Policy (RGPD)';
+        title.textContent = 'Privacy Policy (GDPR)';
         body.innerHTML = "This non-commercial portfolio collects zero personal data, sets zero cookies, runs zero analytics trackers, and submits zero forms to external servers. Cart, read progress, and Brand Fit scorer states remain strictly in local browser memory.<br><br>Static hosting is provided by GitHub Pages (GitHub, Inc.). The site is set to <code>noindex, nofollow</code> to stay unlisted from search engines.";
       }
       document.getElementById('legal-modal').classList.add('open');
