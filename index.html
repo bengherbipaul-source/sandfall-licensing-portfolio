@@ -1001,8 +1001,8 @@
       margin-bottom: 24px;
       overflow: hidden;
     }
-    .featured-media { cursor: pointer; background: var(--obsidian); min-height: 320px; }
-    .featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .featured-media { position: relative; cursor: pointer; background: var(--obsidian); min-height: 320px; overflow: hidden; }
+    .featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
     .featured-info {
       padding: 32px;
       display: flex;
@@ -1022,9 +1022,33 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .prod-media { height: 220px; background: var(--obsidian); cursor: pointer; overflow: hidden; }
-    .prod-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s; }
+    .prod-media { position: relative; height: 220px; background: var(--obsidian); cursor: pointer; overflow: hidden; }
+    .prod-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease, opacity 0.4s ease; }
     .prod-card:hover .prod-media img { transform: scale(1.04); }
+    .has-hover img.hover-img {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.42s ease, transform 0.45s ease;
+    }
+    .has-hover:hover img.hover-img {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+    .hover-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 3;
+      background: rgba(11, 9, 7, 0.78);
+      color: var(--ivory);
+      border: 1px solid rgba(209, 173, 110, 0.45);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      pointer-events: none;
+    }
     .prod-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .prod-partner { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--brass); font-weight: 600; }
     .prod-title { font-family: var(--font-display); font-size: 20px; line-height: 1.2; }
@@ -2004,11 +2028,12 @@
         price: 85.00,
         priceDisplay: "£28 / £85",
         image: "assets/real_french_heritage.jpg",
+        hoverImage: "assets/real_orcival_breton.jpg",
         shortDesc: "Official Made-in-France collaborations listed via boutique.sandfall.co: Le Béret Français red wool beret with gold '33' (£28) and Orcival classic Breton striped shirt (£85).",
         fullDesc: "Verified official Sandfall storefront pricing: £28.00 for the Le Béret Français '33' beret and £85.00 for the Orcival Breton shirt. A standout cultural licensing benchmark outside traditional gaming apparel.",
         variants: [
-          { name: "Orcival x Expedition 33 Breton Shirt (£85)", price: 85.00, display: "£85.00" },
-          { name: "Le Béret Français '33' Beret (£28)", price: 28.00, display: "£28.00" }
+          { name: "Orcival x Expedition 33 Breton Shirt (£85)", price: 85.00, display: "£85.00", image: "assets/real_orcival_breton.jpg" },
+          { name: "Le Béret Français '33' Beret (£28)", price: 28.00, display: "£28.00", image: "assets/real_french_heritage.jpg" }
         ],
         licensing: { status: "Verified Official SKU", action: "Use as flagship proof-of-concept to pitch 2027 French heritage houses in stationery and lifestyle." }
       },
@@ -2055,8 +2080,9 @@
       const [first, ...rest] = list;
       featuredWrap.innerHTML = `
         <article class="featured-piece">
-          <div class="featured-media" onclick="openProductModal('${first.id}')">
+          <div class="featured-media ${first.hoverImage ? 'has-hover' : ''}" onclick="openProductModal('${first.id}')">
             <img src="${first.image}" alt="${first.title}">
+            ${first.hoverImage ? `<img class="hover-img" src="${first.hoverImage}" alt="${first.title} alternate view"><span class="hover-hint">Hover: Breton Shirt</span>` : ''}
           </div>
           <div class="featured-info">
             <div>
@@ -2086,8 +2112,9 @@
               <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px; color: var(--brass-light); margin-bottom: 3px;">${p.licensing.status}</div>
               <div>${p.licensing.action}</div>
             </div>
-            <div class="prod-media" onclick="openProductModal('${p.id}')">
+            <div class="prod-media ${p.hoverImage ? 'has-hover' : ''}" onclick="openProductModal('${p.id}')">
               <img src="${p.image}" alt="${p.title}">
+              ${p.hoverImage ? `<img class="hover-img" src="${p.hoverImage}" alt="${p.title} alternate view"><span class="hover-hint">Hover: Breton Shirt</span>` : ''}
             </div>
             <div class="prod-body">
               <div class="prod-partner">${p.partner}</div>
@@ -2149,6 +2176,9 @@
       selectedVariant = p.variants[idx];
       document.querySelectorAll('#variant-list .variant-opt').forEach(o => o.classList.remove('active'));
       el.classList.add('active');
+      if (selectedVariant && selectedVariant.image) {
+        document.getElementById('modal-media').innerHTML = `<img src="${selectedVariant.image}" alt="${selectedVariant.name}">`;
+      }
     }
 
     function closeProductModal() { document.getElementById('product-modal').classList.remove('open'); }
