@@ -205,7 +205,7 @@
     .entry-bottom em { font-family: var(--font-serif); font-style: italic; font-size: 14px; text-transform: none; letter-spacing: 0.4px; }
     .entry-rule { flex: 1; height: 1px; background: rgba(244, 239, 230, 0.16); }
 
-    /* Brushstroke SVG Wipe */
+    /* Brushstroke SVG Wipe (Dark Warm Grey, 2s Total Cinematic Reveal) */
     #wipe {
       position: fixed;
       inset: 0;
@@ -214,16 +214,18 @@
       z-index: 2500;
       pointer-events: none;
       opacity: 0;
+      transition: opacity 0.45s ease;
     }
     #wipe.active { opacity: 1; }
+    #wipe.fading { opacity: 0; }
     #wipe path {
       fill: none;
-      stroke: var(--obsidian);
-      stroke-width: 24;
+      stroke: #342f2a;
+      stroke-width: 26;
       stroke-linecap: round;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      transition: stroke-dashoffset 0.65s cubic-bezier(0.7, 0, 0.2, 1);
+      transition: stroke-dashoffset 1.55s cubic-bezier(0.65, 0, 0.25, 1);
     }
     #wipe.active path { stroke-dashoffset: 0; }
 
@@ -1231,7 +1233,7 @@
           </div>
           <div class="letter">
             <p>Built for Sandfall Interactive's Marketing Director, this interactive portfolio brings together a verified audit of the <em>Clair Obscur: Expedition 33</em> licensing ecosystem (including <a href="https://boutique.sandfall.co/" target="_blank">boutique.sandfall.co</a> and all active partner stores), a unified storefront concept, a 100-point partner screening tool, and a concrete 90-day roadmap.</p>
-            <p class="meta">Aix-en-Provence / Montpellier Mobility &middot; Fluent English (C1/C2) &amp; Native French &middot; Available January 2027</p>
+            <p class="meta">Aix-en-Provence / Montpellier Mobility &middot; Professional English &amp; Native French &middot; Available January 2027</p>
           </div>
         </div>
       </div>
@@ -1625,7 +1627,7 @@
           <div>
             <div class="kicker">Candidate Profile</div>
             <h2>Paul BENGHERBI: Licensing, Partnerships &amp; Operations</h2>
-            <p class="lead-serif" style="margin-top: 8px; max-width: 740px;">Based in Aix-en-Provence (1h30 from Montpellier, full mobility for Montpellier office, Paris, and international travel). Available immediately from January 2027. Fluent English (C1/C2) and Native French.</p>
+            <p class="lead-serif" style="margin-top: 8px; max-width: 740px;">Based in Aix-en-Provence (1h30 from Montpellier, full mobility for Montpellier office, Paris, and international travel). Available immediately from January 2027. Professional English and Native French.</p>
           </div>
         </div>
 
@@ -1737,15 +1739,20 @@
     }
 
     function playWipeAndReveal(callback) {
+      wipeEl.classList.remove('fading');
+      void wipeEl.offsetWidth;
       wipeEl.classList.add('active');
       setTimeout(() => {
         entryEl.classList.add('hidden');
         document.body.classList.remove('entry-open');
         if (callback) callback();
-      }, 360);
+      }, 1050);
       setTimeout(() => {
-        wipeEl.classList.remove('active');
-      }, 820);
+        wipeEl.classList.add('fading');
+      }, 1550);
+      setTimeout(() => {
+        wipeEl.classList.remove('active', 'fading');
+      }, 2000);
     }
 
     function enterAtelier() {
