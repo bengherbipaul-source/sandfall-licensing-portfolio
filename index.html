@@ -1290,7 +1290,14 @@
         <button class="pill" data-view="governance" onclick="switchView('governance')">Brand Fit</button>
         <button class="pill" data-view="operations" onclick="switchView('operations')">90-Day Plan</button>
         <a class="pill" href="deck.html" target="_blank">Deck</a>
-        <button class="pill pill-accent" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+        <button class="pill pill-accent" onclick="openCart()" aria-label="Open Cart" title="Expedition Cart" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span id="cart-count">0</span>
+        </button>
       </div>
     </div>
   </nav>
