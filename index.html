@@ -9,9 +9,12 @@
   <meta name="description" content="Paul Bengherbi's interactive licensing portfolio for Sandfall Interactive: IP audit, US restock pilot, unified storefront hub, 100-point partner scoring, and 90-day plan.">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@400,500,600&display=swap">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400i,500i&display=swap">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap">
   <style>
     :root {
       --obsidian: #0b0907;
@@ -205,7 +208,7 @@
     .entry-bottom em { font-family: var(--font-serif); font-style: italic; font-size: 14px; text-transform: none; letter-spacing: 0.4px; }
     .entry-rule { flex: 1; height: 1px; background: rgba(244, 239, 230, 0.16); }
 
-    /* Brushstroke SVG Wipe (Dark Warm Grey, 2s Total Cinematic Reveal) */
+    /* Brushstroke SVG Wipe + Monumental Golden 33 (3s Total Reveal) */
     #wipe {
       position: fixed;
       inset: 0;
@@ -214,7 +217,7 @@
       z-index: 2500;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.65s ease;
     }
     #wipe.active { opacity: 1; }
     #wipe.fading { opacity: 0; }
@@ -225,9 +228,41 @@
       stroke-linecap: round;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      transition: stroke-dashoffset 1.55s cubic-bezier(0.65, 0, 0.25, 1);
+      transition: stroke-dashoffset 1.65s cubic-bezier(0.65, 0, 0.25, 1);
     }
     #wipe.active path { stroke-dashoffset: 0; }
+
+    #wipe-33 {
+      position: fixed;
+      inset: 0;
+      z-index: 2600;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+    #wipe-33.show { opacity: 1; }
+    #wipe-33.fading { opacity: 0; }
+    #wipe-33 span {
+      font-family: 'Cinzel', var(--font-display), Georgia, serif;
+      font-size: clamp(160px, 30vw, 360px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #fbf0d1 0%, #e0ba72 38%, #b7883b 72%, #7d5920 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 38px rgba(209, 173, 110, 0.45)) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.7));
+      transform: scale(0.84);
+      opacity: 0;
+      transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+    #wipe-33.show span {
+      transform: scale(1.04);
+      opacity: 1;
+    }
 
     /* ===================================================================== */
     /* 2. GLOBAL STICKY BAR (APPEARS WHEN IN CHAPTER VIEWS OR SCROLLED)      */
@@ -501,26 +536,25 @@
     }
     .spot-card .spot-copy { display: block; }
 
-    /* Spot 1: Editorial Vertical Curtain Reveal */
+    /* Spot 1: Left-to-Right Ink Write Reveal */
     .spots li:nth-child(1) .spot-card {
-      clip-path: inset(0 0 100% 0);
-      transform: translateY(-6px);
-      transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.4s ease, visibility 0.35s;
     }
-    .spots li:nth-child(1) .spot-card b,
+    .spots li:nth-child(1) .spot-card b {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+    }
     .spots li:nth-child(1) .spot-card .spot-copy {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.35s ease 0.1s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
     }
-    .spots li:nth-child(1) .spot-card .spot-copy { transition-delay: 0.18s; }
     .spots li:nth-child(1):hover .spot-card,
     .spots li:nth-child(1):focus-within .spot-card,
     .spots li:nth-child(1).open .spot-card {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      clip-path: inset(0 0 0 0);
       transform: translateY(0);
     }
     .spots li:nth-child(1):hover .spot-card b,
@@ -529,51 +563,58 @@
     .spots li:nth-child(1):focus-within .spot-card .spot-copy,
     .spots li:nth-child(1).open .spot-card b,
     .spots li:nth-child(1).open .spot-card .spot-copy {
-      opacity: 1;
-      transform: translateY(0);
+      clip-path: inset(0 0 0 0);
     }
 
-    /* Spot 2: Lateral Slide + Focus Blur Reveal */
+    /* Spot 2: Cinematic Lens Focus (Deep Blur + Zoom Settle) */
     .spots li:nth-child(2) .spot-card {
-      transform: translateX(-22px);
-      filter: blur(5px);
-      transition: opacity 0.38s ease, transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease, visibility 0.38s;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.4s ease, visibility 0.35s;
     }
+    .spots li:nth-child(2) .spot-card b,
     .spots li:nth-child(2) .spot-card .spot-copy {
       opacity: 0;
-      transform: translateX(-10px);
-      transition: opacity 0.38s ease 0.14s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+      filter: blur(11px);
+      transform: scale(1.14);
+      transform-origin: left center;
+      transition: opacity 0.65s ease 0.08s, filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
     }
+    .spots li:nth-child(2) .spot-card .spot-copy { transition-delay: 0.2s; }
     .spots li:nth-child(2):hover .spot-card,
     .spots li:nth-child(2):focus-within .spot-card,
     .spots li:nth-child(2).open .spot-card {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translateX(0);
-      filter: blur(0);
+      transform: translateY(0);
     }
+    .spots li:nth-child(2):hover .spot-card b,
     .spots li:nth-child(2):hover .spot-card .spot-copy,
+    .spots li:nth-child(2):focus-within .spot-card b,
     .spots li:nth-child(2):focus-within .spot-card .spot-copy,
+    .spots li:nth-child(2).open .spot-card b,
     .spots li:nth-child(2).open .spot-card .spot-copy {
       opacity: 1;
-      transform: translateX(0);
+      filter: blur(0);
+      transform: scale(1);
     }
 
-    /* Spot 3: 3D Perspective Unfold + Tracking Settle */
+    /* Spot 3: Wide Tracking Contraction + 3D Text Flip-In */
     .spots li:nth-child(3) .spot-card {
-      transform-origin: top center;
-      transform: perspective(650px) rotateX(-18deg) translateY(10px);
-      transition: opacity 0.38s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.4s ease, visibility 0.35s;
     }
     .spots li:nth-child(3) .spot-card b {
-      letter-spacing: 2.6px;
-      transition: letter-spacing 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      letter-spacing: 8px;
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: letter-spacing 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, opacity 0.55s ease 0.06s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
     }
     .spots li:nth-child(3) .spot-card .spot-copy {
       opacity: 0;
-      transform: scale(0.96);
-      transition: opacity 0.4s ease 0.15s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      transform-origin: top center;
+      transform: perspective(500px) rotateX(-55deg) translateY(12px);
+      transition: opacity 0.6s ease 0.22s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
     }
     .spots li:nth-child(3):hover .spot-card,
     .spots li:nth-child(3):focus-within .spot-card,
@@ -581,18 +622,20 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: perspective(650px) rotateX(0deg) translateY(0);
+      transform: translateY(0);
     }
     .spots li:nth-child(3):hover .spot-card b,
     .spots li:nth-child(3):focus-within .spot-card b,
     .spots li:nth-child(3).open .spot-card b {
       letter-spacing: 0.3px;
+      opacity: 1;
+      transform: translateY(0);
     }
     .spots li:nth-child(3):hover .spot-card .spot-copy,
     .spots li:nth-child(3):focus-within .spot-card .spot-copy,
     .spots li:nth-child(3).open .spot-card .spot-copy {
       opacity: 1;
-      transform: scale(1);
+      transform: perspective(500px) rotateX(0deg) translateY(0);
     }
 
     .spots li:hover .spot-card::before,
@@ -1230,7 +1273,7 @@
     </footer>
   </section>
 
-  <!-- Brushstroke transition SVG -->
+  <!-- Brushstroke transition SVG + Monumental Golden 33 -->
   <svg id="wipe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <filter id="rough">
       <feTurbulence type="fractalNoise" baseFrequency="0.035 0.6" numOctaves="3" seed="7"/>
@@ -1238,6 +1281,7 @@
     </filter>
     <path pathLength="1" filter="url(#rough)" d="M-12 6 L112 16 L-12 34 L112 46 L-12 64 L112 76 L-12 94 L112 104"/>
   </svg>
+  <div id="wipe-33" aria-hidden="true"><span>33</span></div>
 
   <!-- ===================================================================== -->
   <!-- 2. STICKY PILL NAVIGATION                                             -->
@@ -1813,6 +1857,7 @@
     const entryEl = document.getElementById('entry');
     const veilEl = document.getElementById('entry-veil');
     const wipeEl = document.getElementById('wipe');
+    const wipe33El = document.getElementById('wipe-33');
 
     if (entryEl && veilEl) {
       entryEl.addEventListener('pointermove', (e) => {
@@ -1825,19 +1870,25 @@
 
     function playWipeAndReveal(callback) {
       wipeEl.classList.remove('fading');
+      wipe33El.classList.remove('show', 'fading');
       void wipeEl.offsetWidth;
       wipeEl.classList.add('active');
+      setTimeout(() => {
+        wipe33El.classList.add('show');
+      }, 420);
       setTimeout(() => {
         entryEl.classList.add('hidden');
         document.body.classList.remove('entry-open');
         if (callback) callback();
-      }, 1050);
-      setTimeout(() => {
-        wipeEl.classList.add('fading');
       }, 1550);
       setTimeout(() => {
+        wipeEl.classList.add('fading');
+        wipe33El.classList.add('fading');
+      }, 2350);
+      setTimeout(() => {
         wipeEl.classList.remove('active', 'fading');
-      }, 2000);
+        wipe33El.classList.remove('show', 'fading');
+      }, 3000);
     }
 
     function enterAtelier() {
